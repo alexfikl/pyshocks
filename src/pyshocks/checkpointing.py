@@ -23,10 +23,9 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from functools import singledispatch
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, override
 
 import jax.numpy as jnp
-from typing_extensions import override
 
 if TYPE_CHECKING:
     import pathlib
@@ -247,7 +246,7 @@ def load_npz(
     if not filename.exists():
         raise KeyError(f"Cannot find checkpoint at index {idx!r}.")
 
-    values = dict(jnp.load(filename, allow_pickle=False))
+    values = dict(jnp.load(filename, allow_pickle=False))  # ty: ignore[no-matching-overload]
     if include is None:
         return values
 

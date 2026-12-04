@@ -70,7 +70,7 @@ import os
 import pathlib
 from contextlib import contextmanager
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Any, ParamSpec, Protocol, TypeAlias, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Protocol, cast
 
 import jax
 import jax.numpy as jnp
@@ -84,16 +84,12 @@ if TYPE_CHECKING:
 
 logger = get_logger(__name__)
 
-T = TypeVar("T")
-R = TypeVar("R")
-P = ParamSpec("P")
+type PathLike = pathlib.Path | str
 
-PathLike = pathlib.Path | str
-
-Array: TypeAlias = jax.Array
-Scalar: TypeAlias = jax.Array
-ScalarLike = float | np.floating[Any] | Scalar
-ArrayOrNumpy = Array | np.ndarray[Any, Any]
+type Array = jax.Array
+type Scalar = jax.Array
+type ScalarLike = float | np.floating[Any] | Scalar
+type ArrayOrNumpy = Array | np.ndarray[Any, Any]
 
 # {{{ callable protocols
 
@@ -262,7 +258,7 @@ class EOCRecorder:
         return stringify_eoc(self)
 
 
-def flatten(iterable: Iterable[Iterable[T]]) -> tuple[T, ...]:
+def flatten[T](iterable: Iterable[Iterable[T]]) -> tuple[T, ...]:
     from itertools import chain
 
     return tuple(chain.from_iterable(iterable))
@@ -513,7 +509,7 @@ class IterationTimer:
         )
 
 
-def timeit(func: Callable[P, T]) -> Callable[P, T]:
+def timeit[**P, T](func: Callable[P, T]) -> Callable[P, T]:
     """Decorator that applies :class:`BlockTimer`."""
 
     from functools import wraps
@@ -529,13 +525,13 @@ def timeit(func: Callable[P, T]) -> Callable[P, T]:
     return wrapper
 
 
-def profileit(func: Callable[P, T]) -> Callable[P, T]:
+def profileit[**P, T](func: Callable[P, T]) -> Callable[P, T]:
     """Decorator that runs :mod:`cProfile`."""
     import cProfile
     import datetime
 
     def wrapper(*args: P.args, **kwargs: P.kwargs) -> T:
-        today = datetime.datetime.now(datetime.timezone.utc)
+        today = datetime.datetime.now(datetime.UTC)
         filename = f"{func.__name__}-{today}.cProfile".replace(" ", "-")  # ty: ignore[missing-attribute]
 
         prof = cProfile.Profile()
@@ -623,8 +619,9 @@ def join_or(strings: Sequence[str], *, preposition: str = "or") -> str:
 # {{{ single-valued
 
 
-def is_single_valued(
-    iterable: Iterable[Any], predicate: Callable[[T, T], bool] | None = None
+def is_single_valued[T](
+    iterable: Iterable[Any],
+    predicate: Callable[[T, T], bool] | None = None,
 ) -> bool:
     it = iter(iterable)
     try:

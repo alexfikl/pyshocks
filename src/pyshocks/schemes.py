@@ -7,8 +7,6 @@
 Schemes
 ^^^^^^^
 
-.. class:: SchemeT
-
 .. autoclass:: SchemeBase
     :no-show-inheritance:
     :members:
@@ -63,7 +61,7 @@ import enum
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from functools import singledispatch
-from typing import TYPE_CHECKING, TypeVar
+from typing import TYPE_CHECKING
 
 import jax.numpy as jnp
 
@@ -118,11 +116,8 @@ class SchemeBase:
         return self.rec.stencil_width
 
 
-SchemeT = TypeVar("SchemeT", bound=SchemeBase)
-
-
 @singledispatch
-def bind(scheme: SchemeT, grid: Grid, bc: Boundary) -> SchemeT:
+def bind[SchemeT: SchemeBase](scheme: SchemeT, grid: Grid, bc: Boundary) -> SchemeT:
     """Binds the scheme to the given grid and boundary conditions.
 
     This method is mean to allow initialization of a numerical scheme based on

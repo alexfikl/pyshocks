@@ -16,10 +16,9 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, override
 
 import jax.numpy as jnp
-from typing_extensions import override
 
 if TYPE_CHECKING:
     from pyshocks.tools import Array, Scalar, ScalarLike

@@ -263,7 +263,7 @@ def convergence(
         x, u, uhat = main(
             scheme,
             outdir=outdir,
-            n=n,
+            n=n.item(),
             example_name=example_name,
             interactive=False,
             visualize=False,
