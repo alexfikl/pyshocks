@@ -105,3 +105,14 @@ intersphinx_mapping = {
 }
 
 # }}}
+
+# {{{
+
+nitpick_ignore_regex = [
+    # NOTE: https://github.com/sphinx-doc/sphinx/issues/14159
+    ("py:class", r".*dict\[Hashable"),
+    # NOTE: PEP 695 type parameters are not resolved by Sphinx.
+    ("py:class", r"^(T|SchemeT)$"),
+]
+
+# }}}

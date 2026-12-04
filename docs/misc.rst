@@ -11,7 +11,3 @@ Sphinx
 ------
 
 .. currentmodule:: pyshocks.schemes
-
-.. class:: SchemeT
-
-    See :class:`~pyshocks.SchemeT`.

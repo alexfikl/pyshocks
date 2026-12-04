@@ -7,16 +7,6 @@
 Typing
 ------
 
-.. class:: T
-    :canonical: pyshocks.tools.T
-
-    Generic unbound invariant :class:`typing.TypeVar`.
-
-.. class:: P
-    :canonical: pyshocks.tools.P
-
-    Generic unbound invariant :class:`typing.ParamSpec`.
-
 .. class:: Array
     :canonical: pyshocks.tools.Array
 
@@ -526,7 +516,7 @@ def timeit[**P, T](func: Callable[P, T]) -> Callable[P, T]:
 
 
 def profileit[**P, T](func: Callable[P, T]) -> Callable[P, T]:
-    """Decorator that runs :mod:`cProfile`."""
+    """Decorator that runs ``cProfile``."""
     import cProfile
     import datetime
 
