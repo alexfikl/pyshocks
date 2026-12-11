@@ -93,27 +93,27 @@ lint.select = [
     "W",   # flake8
 ]
 lint.ignore = [
-    "assert",                                    # assert
-    "exec-builtin",                              # exec-builtin
-    "if-else-block-instead-of-if-exp",           # use-ternary-operator
-    "import-outside-top-level",                  # import-outside-top-level
-    "invalid-argument-name",                     # invalid-argument-name
-    "magic-value-comparison",                    # magic-value-comparison
-    "module-import-not-at-top-of-file",          # module-import-not-at-top-of-file
-    "non-augmented-assignment",                  # non-augmented-assignment
-    "non-empty-init-module",                     # non-empty-init-module
-    "non-lowercase-variable-in-function",        # non-lowercase-variable-in-function
-    "single-line-implicit-string-concatenation", # single-line-implicit-string-concatenation
-    "stdlib-module-shadowing",                   # shadowing-builtin-module
-    "suspicious-pickle-import",                  # suspicious-pickle-import
-    "suspicious-pickle-usage",                   # suspicious-pickle-usage
-    "too-many-arguments",                        # too-many-arguments
-    "too-many-branches",                         # too-many-branches
-    "too-many-locals",                           # too-many-locals
-    "too-many-positional-arguments",             # too-many-positional
-    "too-many-statements",                       # too-many-statements
-    "too-many-statements-in-try-clause",         # too-many-statements-in-try
-    "unnecessary-dunder-call",                   # unnecessary-dunder-call
+    "assert",
+    "exec",
+    "if-else-assignment-to-same-variable",
+    "import-outside-top-level",
+    "magic-value-comparison",
+    "module-import-not-at-top-of-file",
+    "non-augmented-assignment",
+    "non-empty-init-module",
+    "non-lowercase-parameter-name",
+    "non-lowercase-variable-in-function",
+    "single-line-implicit-string-concatenation",
+    "stdlib-module-shadowing",
+    "suspicious-pickle-import",
+    "suspicious-pickle-usage",
+    "too-many-branches",
+    "too-many-locals",
+    "too-many-parameters",
+    "too-many-positional-parameters",
+    "too-many-statements",
+    "too-many-statements-in-try-clause",
+    "unnecessary-dunder-call",
 ]
 lint.per-file-ignores."pyshocks/__init__.py" = [
     "boolean-positional-value-in-call",
