@@ -67,7 +67,7 @@ python-dateutil==4.0.0
     # via matplotlib
 rich==15.0.0
     # via pyshocks (pyproject.toml)
-ruff==0.17.6
+ruff==0.17.7
     # via pyshocks (pyproject.toml:test)
 scienceplots==2.2.2
     # via pyshocks (pyproject.toml:vis)
@@ -77,7 +77,7 @@ scipy==1.18.1
     #   jaxlib
 scipy-stubs==1.18.1.1
     # via pyshocks (pyproject.toml:test)
-ty==1.1.0
+ty==1.4.0
     # via pyshocks (pyproject.toml:test)
 typing-extensions==4.16.0 ; python_full_version < '3.13'
     # via optype
