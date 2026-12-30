@@ -20,9 +20,12 @@ numpy==2.6.0
     #   jax
     #   jaxlib
     #   ml-dtypes
+    #   scipy
 opt-einsum==3.4.0
     # via jax
 pygments==2.21.1
     # via rich
 rich==15.0.0
+    # via pyshocks (pyproject.toml)
+scipy==1.18.1
     # via pyshocks (pyproject.toml)

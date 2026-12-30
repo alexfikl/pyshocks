@@ -40,6 +40,7 @@ numpy==2.6.0
     #   ml-dtypes
     #   numpy-typing-compat
     #   optype
+    #   scipy
 numpy-typing-compat==20261209.2.6
     # via optype
 opt-einsum==3.4.0
@@ -70,6 +71,8 @@ ruff==0.17.8
     # via pyshocks (pyproject.toml:test)
 scienceplots==2.2.2
     # via pyshocks (pyproject.toml:vis)
+scipy==1.18.1
+    # via pyshocks (pyproject.toml)
 scipy-stubs==1.18.1.3
     # via pyshocks (pyproject.toml:test)
 ty==1.5.0
